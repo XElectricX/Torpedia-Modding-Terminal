@@ -1,0 +1,451 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:TorpediaModdingTerminal"
+        x:Class="TorpediaModdingTerminal.MainWindow"
+        Title="Torpedia Modding Terminal"
+        Width="1040"
+        Height="680"
+        MinWidth="860"
+        MinHeight="540"
+        WindowStartupLocation="CenterScreen"
+        DragDrop.AllowDrop="True">
+
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="14">
+
+    <!-- ===== TOP BRIDGE HEADER BAR ===== -->
+    <Border Grid.Row="0"
+            Margin="0,0,0,10"
+            Background="{StaticResource HeaderPlateBg}"
+            BorderBrush="{StaticResource BrassBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="6"
+            BoxShadow="inset 0 1 0 0 #487085, 0 3 10 0 #071014"
+            Padding="14,10">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" VerticalAlignment="Center">
+
+        <!-- Brass Porthole / Compass Emblem -->
+        <Border Grid.Column="0"
+                Margin="0,0,14,0"
+                Width="40" Height="40"
+                CornerRadius="20"
+                BorderBrush="{StaticResource BrassHighlightBrush}"
+                BorderThickness="2"
+                BoxShadow="inset 0 2 5 0 #081217, 0 1 3 0 #050C10">
+          <Border.Background>
+            <RadialGradientBrush Center="38%,35%" GradientOrigin="38%,35%" RadiusX="65%" RadiusY="65%">
+              <GradientStop Color="#2B5263" Offset="0" />
+              <GradientStop Color="#122630" Offset="0.75" />
+              <GradientStop Color="#0A171E" Offset="1" />
+            </RadialGradientBrush>
+          </Border.Background>
+          <Canvas Width="36" Height="36">
+            <!-- Compass ring & cardinal needles -->
+            <Ellipse Canvas.Left="4" Canvas.Top="4" Width="28" Height="28"
+                     Stroke="#B5924C" StrokeThickness="1" />
+            <Polygon Points="18,6 21,18 18,16 15,18" Fill="#E6C37A" />
+            <Polygon Points="18,30 21,18 18,20 15,18" Fill="#6C8C99" />
+            <Ellipse Canvas.Left="15" Canvas.Top="15" Width="6" Height="6" Fill="#D8B66E" />
+          </Canvas>
+        </Border>
+
+        <!-- Title & Game Path Subtitle -->
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+          <TextBlock Text="TORPEDIA MODDING TERMINAL"
+                     FontSize="17"
+                     FontWeight="Bold"
+                     LetterSpacing="1.4"
+                     Foreground="{StaticResource IvoryTextBrush}" />
+          <TextBlock x:Name="GamePathSubtitle"
+                     Classes="muted"
+                     FontSize="11.5"
+                     TextTrimming="CharacterEllipsis"
+                     Text="Select your Torpedia game folder to begin." />
+        </StackPanel>
+
+        <!-- Game Version Instrument Gauge -->
+        <Border Grid.Column="2" Margin="14,0,0,0" Classes="instrumentWell" Padding="10,5" VerticalAlignment="Center">
+          <StackPanel Spacing="0">
+            <TextBlock Classes="brassLabel" FontSize="9.5" Text="GAME VERSION" />
+            <TextBlock x:Name="GameVersionText"
+                       FontSize="12.5"
+                       FontWeight="SemiBold"
+                       Text="Unknown" />
+          </StackPanel>
+        </Border>
+
+        <!-- Torpedo Loader Indicator Lamp Gauge -->
+        <Border Grid.Column="3" Margin="12,0,0,0" Classes="instrumentWell" Padding="10,5" VerticalAlignment="Center">
+          <StackPanel Spacing="0">
+            <TextBlock Classes="brassLabel" FontSize="9.5" Text="TORPEDO LOADER" />
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <Ellipse x:Name="LoaderLamp" Width="9" Height="9" Fill="{StaticResource LampAmberBrush}" />
+              <TextBlock x:Name="LoaderStatusText"
+                         FontSize="12.5"
+                         FontWeight="SemiBold"
+                         Text="Not Detected" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Primary Launch Brass Button -->
+        <Button x:Name="LaunchBtn"
+                Grid.Column="4"
+                Margin="14,0,0,0"
+                Classes="brassBtn"
+                Content="▶  Launch Game"
+                Click="OnLaunchClicked"
+                VerticalAlignment="Center"
+                Padding="18,9"
+                ToolTip.Tip="Start Torpedia (automatically attaches Torpedo Loader if installed)." />
+      </Grid>
+    </Border>
+
+    <!-- ===== ACTION CONTROL STRIP ===== -->
+    <Border Grid.Row="1" Margin="0,0,0,10" Classes="consolePanel" Padding="10,8">
+      <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto">
+        <Button Grid.Column="0"
+                Margin="0,0,8,0"
+                Classes="brassBtn"
+                Content="+ Install Mod (.zip)"
+                Click="OnInstallZipClicked"
+                ToolTip.Tip="Select one or more mod .zip archives to extract and install into your Mods folder (your original .zip files are kept untouched)." />
+        <Button Grid.Column="1"
+                Margin="0,0,8,0"
+                Classes="brassBtn"
+                Content="+ Install Folder"
+                Click="OnInstallFolderClicked"
+                ToolTip.Tip="Select an already-unzipped mod folder (containing mod.toml) to copy into your Mods folder." />
+        <Button Grid.Column="2"
+                Margin="0,0,8,0"
+                Classes="consoleBtn"
+                Content="Refresh"
+                Click="OnRefreshClicked"
+                ToolTip.Tip="Re-scan your Mods folder, load order, game version, and Torpedo Loader status." />
+        <Button Grid.Column="3"
+                Margin="0,0,8,0"
+                Classes="consoleBtn"
+                Content="Mods Folder"
+                Click="OnOpenModsFolderClicked"
+                ToolTip.Tip="Open your Torpedia Mods directory in your file explorer." />
+        <Button Grid.Column="4"
+                Margin="0,0,8,0"
+                Classes="consoleBtn"
+                Content="Game Folder..."
+                Click="OnSelectGameFolderClicked"
+                ToolTip.Tip="Choose the folder where Torpedia is installed (containing Torpedia.exe)." />
+        <CheckBox x:Name="AutoEnableCheck"
+                  Grid.Column="6"
+                  Content="Auto-enable on install"
+                  IsChecked="True"
+                  VerticalAlignment="Center"
+                  Checked="OnAutoEnableChanged"
+                  Unchecked="OnAutoEnableChanged"
+                  FontSize="12"
+                  Foreground="{StaticResource SeaMistTextBrush}"
+                  ToolTip.Tip="Automatically enable newly installed mods in ModManifest.toml." />
+      </Grid>
+    </Border>
+
+    <!-- ===== MAIN TWO-PANE CONSOLE ===== -->
+    <Grid Grid.Row="2" Margin="0,0,0,10" ColumnDefinitions="1.15*,1*">
+
+      <!-- LEFT PANE: LOAD ORDER LIST -->
+      <Border Grid.Column="0" Margin="0,0,6,0" Classes="consolePanel" Padding="12">
+        <Grid RowDefinitions="Auto,*,Auto">
+
+          <!-- Pane Header with decorative brass corner rivets -->
+          <Grid Grid.Row="0" Margin="0,0,0,8" ColumnDefinitions="Auto,*,Auto">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+              <Ellipse Classes="rivet" />
+              <TextBlock Classes="brassLabel" Text="LOAD ORDER" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Grid.Column="1"
+                       Text="Drop a mod .zip anywhere to install"
+                       Classes="muted"
+                       FontSize="11"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0" />
+            <Ellipse Grid.Column="2" Classes="rivet" VerticalAlignment="Center" />
+          </Grid>
+
+          <!-- Recessed Mod List Well -->
+          <Border Grid.Row="1" Margin="0,0,0,8" Classes="instrumentWell" Padding="4">
+            <ListBox x:Name="ModsListBox"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     SelectionChanged="OnModSelectionChanged">
+              <ListBox.ItemTemplate>
+                <DataTemplate DataType="local:ModRowViewModel">
+                  <Grid ColumnDefinitions="24,Auto,*,Auto,Auto,Auto" VerticalAlignment="Center">
+
+                    <!-- Load Order Index -->
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding IndexText}"
+                               FontFamily="Consolas, Menlo, monospace"
+                               FontSize="11.5"
+                               Foreground="{StaticResource BrassMutedBrush}"
+                               VerticalAlignment="Center" />
+
+                    <!-- Enable / Disable Toggle -->
+                    <CheckBox Grid.Column="1"
+                              Margin="4,0,6,0"
+                              IsChecked="{Binding Enabled, Mode=TwoWay}"
+                              IsEnabled="{Binding CanToggle}"
+                              VerticalAlignment="Center"
+                              MinWidth="0"
+                              Padding="0" />
+
+                    <!-- Mod Name & Version -->
+                    <StackPanel Grid.Column="2" Margin="0,0,6,0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Name}"
+                                 FontWeight="SemiBold"
+                                 FontSize="13"
+                                 TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="{Binding VersionText}"
+                                 Classes="muted"
+                                 FontSize="11.5"
+                                 VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <!-- Compact C# Code Indicator -->
+                    <Border Grid.Column="3"
+                            Margin="0,0,6,0"
+                            IsVisible="{Binding IsCodeMod}"
+                            Background="#243C47"
+                            BorderBrush="{StaticResource BrassMutedBrush}"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            Padding="5,1"
+                            VerticalAlignment="Center"
+                            ToolTip.Tip="C# code mod (requires Torpedo Loader)">
+                      <TextBlock Text="C#"
+                                 FontSize="10"
+                                 FontWeight="Bold"
+                                 Foreground="{StaticResource BrassHighlightBrush}" />
+                    </Border>
+
+                    <!-- Save-Safety Warning Badge (OMITTED completely when Safe!) -->
+                    <Border Grid.Column="4"
+                            Margin="0,0,6,0"
+                            IsVisible="{Binding ShowSaveSafetyBadge}"
+                            Background="{Binding SaveSafetyBadgeBg}"
+                            BorderBrush="{Binding SaveSafetyBadgeBorder}"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            Padding="6,1"
+                            VerticalAlignment="Center"
+                            ToolTip.Tip="May be unsafe to add/remove mid-save — select this mod for full details &amp; accuracy note.">
+                      <TextBlock Text="{Binding SaveSafetyBadgeText}"
+                                 FontSize="10.5"
+                                 FontWeight="SemiBold"
+                                 Foreground="{Binding SaveSafetyBadgeFg}" />
+                    </Border>
+
+                    <!-- Missing Prerequisite / Conflict / Version Warning Lamp -->
+                    <Ellipse Grid.Column="5"
+                             Width="10" Height="10"
+                             IsVisible="{Binding ShowIssueLamp}"
+                             Fill="{Binding IssueLampBrush}"
+                             VerticalAlignment="Center"
+                             ToolTip.Tip="{Binding IssueTooltip}" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+
+          <!-- Load Order & Clean Deletion Buttons -->
+          <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,Auto,*,Auto">
+            <Button x:Name="MoveUpBtn"
+                    Grid.Column="0"
+                    Margin="0,0,6,0"
+                    Classes="consoleBtn"
+                    Content="▲ Up"
+                    Click="OnMoveUpClicked"
+                    ToolTip.Tip="Move the selected mod earlier in the load order." />
+            <Button x:Name="MoveDownBtn"
+                    Grid.Column="1"
+                    Margin="0,0,6,0"
+                    Classes="consoleBtn"
+                    Content="▼ Down"
+                    Click="OnMoveDownClicked"
+                    ToolTip.Tip="Move the selected mod later in the load order." />
+            <Button x:Name="MoveTopBtn"
+                    Grid.Column="2"
+                    Classes="consoleBtn"
+                    Content="⤒ Top"
+                    Click="OnMoveTopClicked"
+                    ToolTip.Tip="Move the selected mod to the top of the user load order (just below Core)." />
+            <Button x:Name="DeleteBtn"
+                    Grid.Column="4"
+                    Classes="dangerBtn"
+                    Content="Delete Mod"
+                    Click="OnDeleteClicked"
+                    ToolTip.Tip="Delete the selected mod from your Mods folder (never deletes original .zip archives)." />
+          </Grid>
+        </Grid>
+      </Border>
+
+      <!-- RIGHT PANE: MOD INSPECTOR -->
+      <Border Grid.Column="1" Margin="6,0,0,0" Classes="consolePanel" Padding="12">
+        <Grid RowDefinitions="Auto,*">
+
+          <Grid Grid.Row="0" Margin="0,0,0,8" ColumnDefinitions="Auto,*,Auto">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+              <Ellipse Classes="rivet" />
+              <TextBlock Classes="brassLabel" Text="MOD INSPECTOR" VerticalAlignment="Center" />
+            </StackPanel>
+            <Ellipse Grid.Column="2" Classes="rivet" VerticalAlignment="Center" />
+          </Grid>
+
+          <Border Grid.Row="1" Classes="instrumentWell" Padding="14">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel x:Name="InspectorPanel" Spacing="12">
+
+                <!-- Empty selection hint -->
+                <TextBlock x:Name="EmptySelectionText"
+                           Text="Select a mod on the left to inspect its details, required mods, compatibility, and save-safety notes."
+                           Classes="muted"
+                           TextWrapping="Wrap"
+                           Margin="0,12,0,0" />
+
+                <!-- Populated Details -->
+                <StackPanel x:Name="DetailsContent" IsVisible="False" Spacing="12">
+
+                  <!-- Header with Optional Preview Image -->
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Border x:Name="PreviewBorder"
+                            Grid.Column="0"
+                            Margin="0,0,12,0"
+                            Width="68" Height="68"
+                            CornerRadius="4"
+                            BorderBrush="{StaticResource BrassMutedBrush}"
+                            BorderThickness="1"
+                            ClipToBounds="True"
+                            IsVisible="False">
+                      <Image x:Name="PreviewImage" Stretch="UniformToFill" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                      <TextBlock x:Name="DetailName"
+                                 FontSize="17"
+                                 FontWeight="Bold"
+                                 TextWrapping="Wrap" />
+                      <TextBlock x:Name="DetailMeta"
+                                 Classes="muted"
+                                 FontSize="12"
+                                 TextWrapping="Wrap" />
+                      <TextBlock x:Name="DetailKind"
+                                 FontSize="11.5"
+                                 TextWrapping="Wrap"
+                                 Foreground="{StaticResource BrassHighlightBrush}" />
+                    </StackPanel>
+                  </Grid>
+
+                  <!-- Issues / Missing Prerequisites Box (Visible only when issues exist) -->
+                  <Border x:Name="IssuesBox"
+                          IsVisible="False"
+                          Background="#3B1F1B"
+                          BorderBrush="#B85647"
+                          BorderThickness="1"
+                          CornerRadius="4"
+                          Padding="10">
+                    <StackPanel Spacing="5">
+                      <TextBlock Text="PREREQUISITE / COMPATIBILITY ALERTS"
+                                 FontSize="10.5"
+                                 FontWeight="Bold"
+                                 LetterSpacing="0.8"
+                                 Foreground="#FFBDB3" />
+                      <StackPanel x:Name="IssuesList" Spacing="4" />
+                    </StackPanel>
+                  </Border>
+
+                  <!-- Save-Safety Warning Inspection Box (Visible ONLY when flagged!) -->
+                  <Border x:Name="SaveSafetyBox"
+                          IsVisible="False"
+                          Background="#3A2D15"
+                          BorderBrush="#C8963E"
+                          BorderThickness="1"
+                          CornerRadius="4"
+                          Padding="10">
+                    <StackPanel Spacing="6">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock x:Name="SaveSafetyTitle"
+                                   Grid.Column="0"
+                                   FontSize="11"
+                                   FontWeight="Bold"
+                                   LetterSpacing="0.8"
+                                   Foreground="#FFE09C" />
+                        <TextBlock x:Name="SaveSafetyConfidence"
+                                   Grid.Column="1"
+                                   FontSize="10.5"
+                                   Foreground="#D8B66E" />
+                      </Grid>
+                      <TextBlock x:Name="SaveSafetySummary"
+                                 TextWrapping="Wrap"
+                                 FontSize="12.5"
+                                 Foreground="#FFF1D1" />
+                      <StackPanel x:Name="SaveSafetyFindings" Spacing="3" />
+                      <Border Background="#261D0D"
+                              BorderBrush="#7D5E29"
+                              BorderThickness="1"
+                              CornerRadius="3"
+                              Padding="8,5">
+                        <TextBlock x:Name="SaveSafetyAccuracy"
+                                   TextWrapping="Wrap"
+                                   FontSize="11.5"
+                                   Foreground="#D9CAA9" />
+                      </Border>
+                    </StackPanel>
+                  </Border>
+
+                  <!-- Description -->
+                  <StackPanel Spacing="3">
+                    <TextBlock Classes="brassLabel" Text="DESCRIPTION" />
+                    <TextBlock x:Name="DetailDescription"
+                               TextWrapping="Wrap"
+                               LineHeight="19"
+                               Foreground="{StaticResource IvoryTextBrush}" />
+                  </StackPanel>
+
+                  <!-- Prerequisites & Compatibility List -->
+                  <StackPanel x:Name="RelationsSection" Spacing="4">
+                    <TextBlock Classes="brassLabel" Text="REQUIREMENTS &amp; RELATIONS" />
+                    <StackPanel x:Name="RelationsList" Spacing="3" />
+                  </StackPanel>
+
+                  <!-- Local Actions -->
+                  <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                    <Button Classes="consoleBtn"
+                            Content="Open Mod Folder"
+                            Click="OnOpenSelectedModFolderClicked"
+                            ToolTip.Tip="Open this mod's folder in your file explorer." />
+                  </StackPanel>
+
+                </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- ===== BOTTOM STATUS READOUT BAR ===== -->
+    <Border Grid.Row="3" Classes="instrumentWell" Padding="12,6">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock x:Name="StatusTickerText"
+                   Grid.Column="0"
+                   FontSize="12"
+                   Foreground="{StaticResource SeaMistTextBrush}"
+                   Text="Ready."
+                   TextTrimming="CharacterEllipsis" />
+        <TextBlock x:Name="ModCountText"
+                   Grid.Column="1"
+                   FontFamily="Consolas, Menlo, monospace"
+                   FontSize="11.5"
+                   Foreground="{StaticResource BrassHighlightBrush}"
+                   Text="0 enabled / 0 total" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

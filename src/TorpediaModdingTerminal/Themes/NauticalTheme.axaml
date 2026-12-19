@@ -1,0 +1,230 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Tasteful Nautical / Mid-Century Submarine Bridge Console Theme:
+    Blends warm oiled brass trim & ivory chart typography with matte deep-ocean slate-teal bulkheads
+    and soft beveled skeuomorphic depth (recessed wells, raised control plates, brass-rimmed lamps).
+    Neither ancient wooden parchment nor cold sci-fi chrome.
+  -->
+  <Styles.Resources>
+    <!-- Primary Palette -->
+    <LinearGradientBrush x:Key="BulkheadBg" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#162933" Offset="0" />
+      <GradientStop Color="#101F27" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="HeaderPlateBg" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#223B48" Offset="0" />
+      <GradientStop Color="#172A34" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PanelPlateBg" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#1E3642" Offset="0" />
+      <GradientStop Color="#162831" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="WellInsetBg" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#0D1920" Offset="0" />
+      <GradientStop Color="#12222B" Offset="0.12" />
+      <GradientStop Color="#13252F" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="ButtonPlateBg" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#2F5162" Offset="0" />
+      <GradientStop Color="#213B48" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="ButtonPlateHoverBg" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#396175" Offset="0" />
+      <GradientStop Color="#274656" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="ButtonPlatePressedBg" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#1A303B" Offset="0" />
+      <GradientStop Color="#23404E" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BrassButtonBg" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#D7B165" Offset="0" />
+      <GradientStop Color="#A9823C" Offset="0.55" />
+      <GradientStop Color="#8C692B" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BrassButtonHoverBg" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#E6C37A" Offset="0" />
+      <GradientStop Color="#B99249" Offset="0.55" />
+      <GradientStop Color="#9A7534" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="DangerButtonBg" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#7E3D33" Offset="0" />
+      <GradientStop Color="#57261F" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="DangerButtonHoverBg" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#96493D" Offset="0" />
+      <GradientStop Color="#692E25" Offset="1" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BrassBorderBrush" Color="#9A7A44" />
+    <SolidColorBrush x:Key="BrassHighlightBrush" Color="#D8B66E" />
+    <SolidColorBrush x:Key="BrassMutedBrush" Color="#6F5B39" />
+    <SolidColorBrush x:Key="BevelLightBrush" Color="#335465" />
+    <SolidColorBrush x:Key="BevelDarkBrush" Color="#091217" />
+    <SolidColorBrush x:Key="IvoryTextBrush" Color="#F0E6D2" />
+    <SolidColorBrush x:Key="SeaMistTextBrush" Color="#A3B9C2" />
+    <SolidColorBrush x:Key="InkDarkBrush" Color="#101B21" />
+    <SolidColorBrush x:Key="LampGreenBrush" Color="#47C986" />
+    <SolidColorBrush x:Key="LampAmberBrush" Color="#E6AC3E" />
+    <SolidColorBrush x:Key="LampRedBrush" Color="#DF5948" />
+  </Styles.Resources>
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{StaticResource BulkheadBg}" />
+    <Setter Property="Foreground" Value="{StaticResource IvoryTextBrush}" />
+    <Setter Property="FontFamily" Value="Inter, Segoe UI, sans-serif" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <Style Selector="TextBlock">
+    <Setter Property="Foreground" Value="{StaticResource IvoryTextBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{StaticResource SeaMistTextBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.brassLabel">
+    <Setter Property="Foreground" Value="{StaticResource BrassHighlightBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="LetterSpacing" Value="1.1" />
+  </Style>
+
+  <!-- Beveled Console Panel -->
+  <Style Selector="Border.consolePanel">
+    <Setter Property="Background" Value="{StaticResource PanelPlateBg}" />
+    <Setter Property="BorderBrush" Value="{StaticResource BrassMutedBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="BoxShadow" Value="inset 0 1 0 0 #3B6073, 0 3 10 0 #071014" />
+  </Style>
+
+  <!-- Recessed Instrument Well -->
+  <Style Selector="Border.instrumentWell">
+    <Setter Property="Background" Value="{StaticResource WellInsetBg}" />
+    <Setter Property="BorderBrush" Value="#2A4654" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="BoxShadow" Value="inset 0 2 6 0 #060D11, 0 1 0 0 #2C4A59" />
+  </Style>
+
+  <!-- Standard Tactile Console Button -->
+  <Style Selector="Button.consoleBtn">
+    <Setter Property="Background" Value="{StaticResource ButtonPlateBg}" />
+    <Setter Property="Foreground" Value="{StaticResource IvoryTextBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource BrassMutedBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="12,6" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.consoleBtn:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource ButtonPlateHoverBg}" />
+    <Setter Property="BorderBrush" Value="{StaticResource BrassHighlightBrush}" />
+    <Setter Property="TextBlock.Foreground" Value="#FFF8E8" />
+  </Style>
+  <Style Selector="Button.consoleBtn:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource ButtonPlatePressedBg}" />
+    <Setter Property="BorderBrush" Value="{StaticResource BrassBorderBrush}" />
+  </Style>
+  <Style Selector="Button.consoleBtn:disabled /template/ ContentPresenter">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+
+  <!-- Primary Brushed-Brass Action Button -->
+  <Style Selector="Button.brassBtn">
+    <Setter Property="Background" Value="{StaticResource BrassButtonBg}" />
+    <Setter Property="Foreground" Value="{StaticResource InkDarkBrush}" />
+    <Setter Property="BorderBrush" Value="#F0D38E" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="14,7" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.brassBtn:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource BrassButtonHoverBg}" />
+    <Setter Property="BorderBrush" Value="#FBE4A8" />
+    <Setter Property="TextBlock.Foreground" Value="#0A1216" />
+  </Style>
+  <Style Selector="Button.brassBtn:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="#8F6B2D" />
+    <Setter Property="BorderBrush" Value="#C8A355" />
+  </Style>
+  <Style Selector="Button.brassBtn:disabled /template/ ContentPresenter">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+
+  <!-- Oxide-Red Delete Button -->
+  <Style Selector="Button.dangerBtn">
+    <Setter Property="Background" Value="{StaticResource DangerButtonBg}" />
+    <Setter Property="Foreground" Value="#FCEBE8" />
+    <Setter Property="BorderBrush" Value="#A35A4F" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="12,6" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.dangerBtn:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource DangerButtonHoverBg}" />
+    <Setter Property="BorderBrush" Value="#D67F70" />
+    <Setter Property="TextBlock.Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.dangerBtn:disabled /template/ ContentPresenter">
+    <Setter Property="Opacity" Value="0.4" />
+  </Style>
+
+  <!-- Tactile Mod List Rows -->
+  <Style Selector="ListBoxItem">
+    <Setter Property="Padding" Value="8,6" />
+    <Setter Property="Margin" Value="2,2" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Background" Value="#172C36" />
+    <Setter Property="BorderBrush" Value="#254250" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#1F3B48" />
+    <Setter Property="BorderBrush" Value="#6E5D3D" />
+  </Style>
+  <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+    <Setter Property="Background" Value="#254656" />
+    <Setter Property="BorderBrush" Value="#C8A355" />
+  </Style>
+
+  <!-- Brass-accented CheckBox -->
+  <Style Selector="CheckBox">
+    <Setter Property="Foreground" Value="{StaticResource IvoryTextBrush}" />
+  </Style>
+
+  <!-- Small Clickable Brass Rivet Decoration -->
+  <Style Selector="Ellipse.rivet">
+    <Setter Property="Width" Value="7" />
+    <Setter Property="Height" Value="7" />
+    <Setter Property="Fill">
+      <Setter.Value>
+        <RadialGradientBrush Center="35%,35%" GradientOrigin="30%,30%" RadiusX="65%" RadiusY="65%">
+          <GradientStop Color="#E5C77E" Offset="0" />
+          <GradientStop Color="#9A783C" Offset="0.65" />
+          <GradientStop Color="#49391D" Offset="1" />
+        </RadialGradientBrush>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</Styles>

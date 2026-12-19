@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TorpediaModdingTerminal.ConfirmDialog"
+        Width="440"
+        Height="205"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Confirm">
+  <Border Classes="consolePanel" Margin="14" Padding="18">
+    <Grid RowDefinitions="Auto,*,Auto">
+      <TextBlock x:Name="TitleText"
+                 Grid.Row="0"
+                 Margin="0,0,0,10"
+                 FontSize="15"
+                 FontWeight="Bold"
+                 Foreground="{StaticResource BrassHighlightBrush}" />
+      <TextBlock x:Name="BodyText"
+                 Grid.Row="1"
+                 Margin="0,0,0,12"
+                 TextWrapping="Wrap"
+                 Foreground="{StaticResource IvoryTextBrush}"
+                 LineHeight="19" />
+      <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button x:Name="CancelBtn" Classes="consoleBtn" Content="Cancel" Click="OnCancel" MinWidth="86" />
+        <Button x:Name="ConfirmBtn" Classes="dangerBtn" Content="Delete Mod" Click="OnConfirm" MinWidth="104" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

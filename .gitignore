@@ -1,0 +1,18 @@
+# .NET build outputs
+bin/
+obj/
+publish/
+dist/
+*.user
+*.suo
+.vs/
+NuGet/
+.avalonia-build-tasks/
+
+# Runtime portable config created beside executable (settings.example.json is tracked)
+settings.json
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db

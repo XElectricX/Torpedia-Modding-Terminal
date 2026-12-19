@@ -1,0 +1,81 @@
+name: Release
+
+# Runs ONLY when you manually publish a GitHub Release or click "Run workflow" in Actions.
+# Normal pushes and small commits will never trigger a release build.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Publish (${{ matrix.rid }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: win-x64
+            archive: zip
+          - rid: linux-x64
+            archive: tar.gz
+          - rid: osx-arm64
+            archive: tar.gz
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore src/TorpediaModdingTerminal/TorpediaModdingTerminal.csproj
+
+      - name: Run Core tests (once on linux-x64)
+        if: matrix.rid == 'linux-x64'
+        run: dotnet run --project tests/TorpediaModdingTerminal.Core.Tests/TorpediaModdingTerminal.Core.Tests.csproj -c Release
+
+      - name: Publish self-contained bundle
+        run: |
+          OUT_DIR="dist/TorpediaModdingTerminal-${{ matrix.rid }}"
+          dotnet publish src/TorpediaModdingTerminal/TorpediaModdingTerminal.csproj \
+            -c Release \
+            -r "${{ matrix.rid }}" \
+            --self-contained true \
+            -o "$OUT_DIR"
+          cp LICENSE THIRD_PARTY_NOTICES.md README.md settings.example.json "$OUT_DIR/"
+          mkdir -p "$OUT_DIR/third_party"
+          cp third_party/SKIA_HARFBUZZ_THIRD_PARTY_NOTICES.txt "$OUT_DIR/third_party/"
+          curl -fsSL "https://raw.githubusercontent.com/dotnet/runtime/main/THIRD-PARTY-NOTICES.TXT" \
+            -o "$OUT_DIR/third_party/DOTNET_RUNTIME_THIRD_PARTY_NOTICES.TXT"
+
+      - name: Package archive
+        shell: bash
+        run: |
+          TAG="${{ github.event.release.tag_name || github.ref_name }}"
+          NAME="TorpediaModdingTerminal-${TAG}-${{ matrix.rid }}"
+          mkdir -p artifacts
+          if [ "${{ matrix.archive }}" = "zip" ]; then
+            (cd dist && zip -r "../artifacts/${NAME}.zip" "TorpediaModdingTerminal-${{ matrix.rid }}")
+          else
+            tar -czf "artifacts/${NAME}.tar.gz" -C dist "TorpediaModdingTerminal-${{ matrix.rid }}"
+          fi
+
+      - name: Upload workflow artifact (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: TorpediaModdingTerminal-${{ matrix.rid }}
+          path: artifacts/*
+
+      - name: Attach asset to GitHub Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
